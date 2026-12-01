@@ -30,12 +30,14 @@ export async function createNote(content = ""): Promise<Note> {
   return note;
 }
 
-export async function updateNote(id: string, content: string): Promise<Note> {
-  const note = await db.notes.get(id);
-  if (!note) throw new Error("This note no longer exists.");
-  const updated = { ...note, content, updatedAt: Date.now() };
-  await db.notes.put(updated);
-  return updated;
+export function updateNote(id: string, content: string): Promise<Note> {
+  return db.transaction("rw", db.notes, async () => {
+    const note = await db.notes.get(id);
+    if (!note) throw new Error("This note no longer exists.");
+    const updated = { ...note, content, updatedAt: Date.now() };
+    await db.notes.put(updated);
+    return updated;
+  });
 }
 
 export function deleteNote(id: string): Promise<void> {
