@@ -1,7 +1,13 @@
 function textLines(content: string) {
   return content
     .split("\n")
-    .map((line) => line.replace(/^#+\s*/, "").trim())
+    .map((line) =>
+      line
+        .replace(/^\s*(#+|>|[-*+]|\d+\.)\s+/, "")
+        .replace(/^\[[ xX]\]\s+/, "")
+        .replace(/[*_`~]/g, "")
+        .trim(),
+    )
     .filter(Boolean);
 }
 

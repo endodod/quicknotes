@@ -1,6 +1,7 @@
 import { FileText, Trash2 } from "lucide-react";
 import type { Note } from "../db";
 import { formatUpdated } from "../notes";
+import { NoteEditor } from "./NoteEditor";
 
 type Props = {
   note: Note | undefined;
@@ -37,15 +38,7 @@ export function EditorPane({ note, saving, autoFocus, onChange, onDelete }: Prop
           <Trash2 size={16} />
         </button>
       </div>
-      <textarea
-        key={note.id}
-        value={note.content}
-        onChange={(e) => onChange(e.target.value)}
-        autoFocus={autoFocus}
-        placeholder="Start writing…"
-        aria-label="Note content"
-        className="flex-1 resize-none bg-transparent px-6 py-4 text-[15px] leading-relaxed outline-none placeholder:text-muted"
-      />
+      <NoteEditor key={note.id} content={note.content} autoFocus={autoFocus} onChange={onChange} />
     </div>
   );
 }

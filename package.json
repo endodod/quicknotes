@@ -9,6 +9,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@tiptap/extension-list": "^3.35.1",
+    "@tiptap/extensions": "^3.35.1",
+    "@tiptap/markdown": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
     "dexie": "^4.4.7",
     "lucide-react": "^1.85.0",
     "react": "^19.1.0",

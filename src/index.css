@@ -40,3 +40,74 @@
 body {
   @apply bg-bg text-fg antialiased;
 }
+
+.note-content {
+  @apply mx-auto min-h-full max-w-3xl text-[15px] leading-relaxed outline-none;
+
+  & > * + * {
+    @apply mt-3;
+  }
+  & h1 {
+    @apply text-2xl font-bold;
+  }
+  & h2 {
+    @apply mt-6 text-xl font-semibold;
+  }
+  & h3 {
+    @apply mt-5 text-lg font-semibold;
+  }
+  & h4,
+  & h5,
+  & h6 {
+    @apply mt-4 font-semibold;
+  }
+  & ul {
+    @apply list-disc pl-6;
+  }
+  & ol {
+    @apply list-decimal pl-6;
+  }
+  & li > p {
+    @apply my-0.5;
+  }
+  & ul[data-type="taskList"] {
+    @apply list-none pl-1;
+  }
+  & ul[data-type="taskList"] li {
+    @apply flex items-start gap-2;
+  }
+  & ul[data-type="taskList"] li > label {
+    @apply mt-1 shrink-0 select-none;
+  }
+  & ul[data-type="taskList"] li > label input {
+    @apply size-4 accent-accent;
+  }
+  & ul[data-type="taskList"] li > div {
+    @apply flex-1;
+  }
+  & ul[data-type="taskList"] li[data-checked="true"] > div {
+    @apply text-muted line-through;
+  }
+  & blockquote {
+    @apply border-l-4 border-line pl-4 text-muted;
+  }
+  & code {
+    @apply rounded bg-hover px-1 py-0.5 font-mono text-[0.9em];
+  }
+  & pre {
+    @apply overflow-x-auto rounded-lg bg-surface p-4 font-mono text-sm;
+  }
+  & pre code {
+    @apply bg-transparent p-0;
+  }
+  & a {
+    @apply cursor-text text-accent underline underline-offset-2;
+  }
+  & hr {
+    @apply my-6 border-line;
+  }
+  & p.is-editor-empty:first-child::before {
+    @apply pointer-events-none float-left h-0 text-muted;
+    content: attr(data-placeholder);
+  }
+}
