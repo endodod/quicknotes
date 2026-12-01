@@ -1,22 +1,22 @@
 # QuickNotes
 
-A clean, fast desktop notes app built with Tauri, React and TypeScript.
+A clean, fast notes app for the browser, built with React, TypeScript and Vite.
+Notes are stored locally in the browser, so the app works offline.
 
 ## Requirements
 
 - Node.js 20+
-- Rust (via rustup)
-- Microsoft C++ Build Tools (Windows)
 
 ## Development
 
 ```sh
 npm install
-npm run tauri dev
+npm run dev
 ```
 
 ## Build
 
 ```sh
-npm run tauri build
+npm run build
+npm run preview
 ```
